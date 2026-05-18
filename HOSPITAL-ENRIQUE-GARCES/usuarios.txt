@@ -1,0 +1,3 @@
+1726000001,admision123,Carlos Perez,Admision
+1726000002,medico123,Dra. Ana Minango,Medico
+1726000003,farmacia123,Luis Nieto,Farmacia
