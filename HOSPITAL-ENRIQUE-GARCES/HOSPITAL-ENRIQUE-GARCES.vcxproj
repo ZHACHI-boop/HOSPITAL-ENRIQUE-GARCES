@@ -122,46 +122,193 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="FrmAdmision.cpp" />
-    <ClCompile Include="FrmFarmacia.cpp" />
-    <ClCompile Include="FrmHome.cpp" />
+    <ClCompile Include="AdminController.cpp" />
+    <ClCompile Include="BoticaController.cpp" />
+    <ClCompile Include="EnfermeroController.cpp" />
+    <ClCompile Include="FrmAdminBloquear.cpp" />
+    <ClCompile Include="FrmAdminConsultar.cpp" />
+    <ClCompile Include="FrmAdminCrear.cpp" />
+    <ClCompile Include="FrmBoticaInventario.cpp" />
+    <ClCompile Include="FrmBoticaReporte.cpp" />
+    <ClCompile Include="FrmBoticaVenta.cpp" />
+    <ClCompile Include="FrmEnfermeroAlertas.cpp" />
+    <ClCompile Include="FrmEnfermeroFichas.cpp" />
+    <ClCompile Include="FrmEnfermeroSignos.cpp" />
     <ClCompile Include="FrmLogin.cpp" />
-    <ClCompile Include="FrmMedico.cpp" />
-    <ClCompile Include="FrmRegistrarPaciente.cpp" />
+    <ClCompile Include="FrmMainContenedor.cpp" />
+    <ClCompile Include="FrmMedicoHistorial.cpp" />
+    <ClCompile Include="FrmMedicoPacientes.cpp" />
+    <ClCompile Include="FrmMedicoReceta.cpp" />
+    <ClCompile Include="FrmMenuAdmin.cpp" />
+    <ClCompile Include="FrmMenuBotica.cpp" />
+    <ClCompile Include="FrmMenuEnfermero.cpp" />
+    <ClCompile Include="FrmMenuMedico.cpp" />
+    <ClCompile Include="FrmMenuPaciente.cpp" />
+    <ClCompile Include="FrmPacienteDatos.cpp" />
+    <ClCompile Include="FrmPacienteHistoria.cpp" />
+    <ClCompile Include="FrmPacienteInfoHospital.cpp" />
+    <ClCompile Include="FrmPresentacion.cpp" />
+    <ClCompile Include="HistorialClinico.cpp" />
+    <ClCompile Include="LoginController.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Medicina.cpp" />
+    <ClCompile Include="MedicoController.cpp" />
+    <ClCompile Include="PacienteController.cpp" />
+    <ClCompile Include="Receta.cpp" />
+    <ClCompile Include="Usuario.cpp" />
+    <ClCompile Include="Validador.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FrmAdmision.h">
+    <ClInclude Include="AdminController.h" />
+    <ClInclude Include="BoticaController.h" />
+    <ClInclude Include="EnfermeroController.h" />
+    <ClInclude Include="FrmAdminBloquear.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="FrmFarmacia.h">
+    <ClInclude Include="FrmAdminConsultar.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="FrmHome.h">
+    <ClInclude Include="FrmAdminCrear.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmBoticaInventario.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmBoticaReporte.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmBoticaVenta.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmEnfermeroAlertas.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmEnfermeroFichas.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmEnfermeroSignos.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FrmLogin.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="FrmMedico.h">
+    <ClInclude Include="FrmMainContenedor.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="FrmRegistrarPaciente.h">
+    <ClInclude Include="FrmMedicoHistorial.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="FrmMedicoPacientes.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMedicoReceta.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMenuAdmin.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMenuBotica.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMenuEnfermero.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMenuMedico.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmMenuPaciente.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmPacienteDatos.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmPacienteHistoria.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmPacienteInfoHospital.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="FrmPresentacion.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
+    <ClInclude Include="HistorialClinico.h" />
+    <ClInclude Include="LoginController.h" />
+    <ClInclude Include="Medicina.h" />
+    <ClInclude Include="MedicoController.h" />
+    <ClInclude Include="PacienteController.h" />
+    <ClInclude Include="Receta.h" />
+    <ClInclude Include="Usuario.h" />
+    <ClInclude Include="Validador.h" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="FrmAdmision.resx">
-      <DependentUpon>FrmAdmision.h</DependentUpon>
+    <EmbeddedResource Include="FrmAdminBloquear.resx">
+      <DependentUpon>FrmAdminBloquear.h</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmHome.resx">
-      <DependentUpon>FrmHome.h</DependentUpon>
+    <EmbeddedResource Include="FrmAdminConsultar.resx">
+      <DependentUpon>FrmAdminConsultar.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmAdminCrear.resx">
+      <DependentUpon>FrmAdminCrear.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBoticaInventario.resx">
+      <DependentUpon>FrmBoticaInventario.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBoticaReporte.resx">
+      <DependentUpon>FrmBoticaReporte.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmBoticaVenta.resx">
+      <DependentUpon>FrmBoticaVenta.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEnfermeroAlertas.resx">
+      <DependentUpon>FrmEnfermeroAlertas.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEnfermeroFichas.resx">
+      <DependentUpon>FrmEnfermeroFichas.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmEnfermeroSignos.resx">
+      <DependentUpon>FrmEnfermeroSignos.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmLogin.resx">
       <DependentUpon>FrmLogin.h</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="FrmRegistrarPaciente.resx">
-      <DependentUpon>FrmRegistrarPaciente.h</DependentUpon>
+    <EmbeddedResource Include="FrmMainContenedor.resx">
+      <DependentUpon>FrmMainContenedor.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMedicoHistorial.resx">
+      <DependentUpon>FrmMedicoHistorial.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMedicoPacientes.resx">
+      <DependentUpon>FrmMedicoPacientes.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMedicoReceta.resx">
+      <DependentUpon>FrmMedicoReceta.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuAdmin.resx">
+      <DependentUpon>FrmMenuAdmin.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuBotica.resx">
+      <DependentUpon>FrmMenuBotica.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuEnfermero.resx">
+      <DependentUpon>FrmMenuEnfermero.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuMedico.resx">
+      <DependentUpon>FrmMenuMedico.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmMenuPaciente.resx">
+      <DependentUpon>FrmMenuPaciente.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPacienteDatos.resx">
+      <DependentUpon>FrmPacienteDatos.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPacienteHistoria.resx">
+      <DependentUpon>FrmPacienteHistoria.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPacienteInfoHospital.resx">
+      <DependentUpon>FrmPacienteInfoHospital.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmPresentacion.resx">
+      <DependentUpon>FrmPresentacion.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

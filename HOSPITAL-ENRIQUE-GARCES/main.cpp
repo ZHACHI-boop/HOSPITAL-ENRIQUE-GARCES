@@ -1,4 +1,4 @@
-#include "FrmHome.h"
+#include "FrmPresentacion.h"
 
 using namespace System;
 using namespace System::Windows::Forms;
@@ -7,11 +7,7 @@ using namespace System::Windows::Forms;
 int main(array<String^>^ args) {
     Application::EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);
-
-    HOSPITALENRIQUEGARCES::FrmHome form;
-
-    //Ejecutamos la aplicación pasando la referencia con el operador %
+    HOSPITALENRIQUEGARCES::FrmPresentacion(form);
     Application::Run(% form);
-
     return 0;
 }
