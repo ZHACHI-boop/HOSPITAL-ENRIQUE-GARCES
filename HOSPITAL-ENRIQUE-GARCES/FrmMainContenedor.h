@@ -28,8 +28,8 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Windows::Forms::ToolStripMenuItem^ consultarUsuarioToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ bloquearUsuarioToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ verCitasDelDíaToolStripMenuItem;
-	private: System::Windows::Forms::ToolStripMenuItem^ historialClínicoToolStripMenuItem;
-	private: System::Windows::Forms::ToolStripMenuItem^ emitirRecetaMédicaToolStripMenuItem;
+
+
 	private: System::Windows::Forms::ToolStripMenuItem^ cerrarSesionToolStripMenuItem;
 		   System::Windows::Forms::Form^ ventanaHijaActiva;
 
@@ -101,8 +101,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->bloquearUsuarioToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuMedico = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->verCitasDelDíaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->historialClínicoToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->emitirRecetaMédicaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuEnfermero = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuPaciente = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuBotica = (gcnew System::Windows::Forms::ToolStripMenuItem());
@@ -152,14 +150,14 @@ namespace HOSPITALENRIQUEGARCES {
 			// salirToolStripMenuItem
 			// 
 			this->salirToolStripMenuItem->Name = L"salirToolStripMenuItem";
-			this->salirToolStripMenuItem->Size = System::Drawing::Size(195, 28);
+			this->salirToolStripMenuItem->Size = System::Drawing::Size(224, 28);
 			this->salirToolStripMenuItem->Text = L"Salir";
 			this->salirToolStripMenuItem->Click += gcnew System::EventHandler(this, &FrmMainContenedor::salirToolStripMenuItem_Click);
 			// 
 			// cerrarSesionToolStripMenuItem
 			// 
 			this->cerrarSesionToolStripMenuItem->Name = L"cerrarSesionToolStripMenuItem";
-			this->cerrarSesionToolStripMenuItem->Size = System::Drawing::Size(195, 28);
+			this->cerrarSesionToolStripMenuItem->Size = System::Drawing::Size(224, 28);
 			this->cerrarSesionToolStripMenuItem->Text = L"Cerrar Sesion";
 			this->cerrarSesionToolStripMenuItem->Click += gcnew System::EventHandler(this, &FrmMainContenedor::cerrarSesionToolStripMenuItem_Click);
 			// 
@@ -198,10 +196,7 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			// menuMedico
 			// 
-			this->menuMedico->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(3) {
-				this->verCitasDelDíaToolStripMenuItem,
-					this->historialClínicoToolStripMenuItem, this->emitirRecetaMédicaToolStripMenuItem
-			});
+			this->menuMedico->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->verCitasDelDíaToolStripMenuItem });
 			this->menuMedico->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->menuMedico->Name = L"menuMedico";
@@ -212,20 +207,8 @@ namespace HOSPITALENRIQUEGARCES {
 			// verCitasDelDíaToolStripMenuItem
 			// 
 			this->verCitasDelDíaToolStripMenuItem->Name = L"verCitasDelDíaToolStripMenuItem";
-			this->verCitasDelDíaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
+			this->verCitasDelDíaToolStripMenuItem->Size = System::Drawing::Size(224, 28);
 			this->verCitasDelDíaToolStripMenuItem->Text = L"Ver Citas del Día";
-			// 
-			// historialClínicoToolStripMenuItem
-			// 
-			this->historialClínicoToolStripMenuItem->Name = L"historialClínicoToolStripMenuItem";
-			this->historialClínicoToolStripMenuItem->Size = System::Drawing::Size(254, 28);
-			this->historialClínicoToolStripMenuItem->Text = L"Historial Clínico";
-			// 
-			// emitirRecetaMédicaToolStripMenuItem
-			// 
-			this->emitirRecetaMédicaToolStripMenuItem->Name = L"emitirRecetaMédicaToolStripMenuItem";
-			this->emitirRecetaMédicaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
-			this->emitirRecetaMédicaToolStripMenuItem->Text = L"Emitir Receta Médica";
 			// 
 			// menuEnfermero
 			// 

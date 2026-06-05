@@ -71,17 +71,17 @@ namespace HOSPITALENRIQUEGARCES {
 			this->lblTitulo = (gcnew System::Windows::Forms::Label());
 			this->btnCerrar = (gcnew System::Windows::Forms::Button());
 			this->tableLayoutPanel1 = (gcnew System::Windows::Forms::TableLayoutPanel());
+			this->txtApellido = (gcnew System::Windows::Forms::TextBox());
 			this->txtNombre = (gcnew System::Windows::Forms::TextBox());
 			this->label1 = (gcnew System::Windows::Forms::Label());
 			this->txtCedula = (gcnew System::Windows::Forms::TextBox());
-			this->label3 = (gcnew System::Windows::Forms::Label());
 			this->label4 = (gcnew System::Windows::Forms::Label());
-			this->label2 = (gcnew System::Windows::Forms::Label());
-			this->txtContrasena = (gcnew System::Windows::Forms::TextBox());
-			this->cmbRol = (gcnew System::Windows::Forms::ComboBox());
 			this->btnGuardar = (gcnew System::Windows::Forms::Button());
 			this->label5 = (gcnew System::Windows::Forms::Label());
-			this->txtApellido = (gcnew System::Windows::Forms::TextBox());
+			this->txtContrasena = (gcnew System::Windows::Forms::TextBox());
+			this->label3 = (gcnew System::Windows::Forms::Label());
+			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->cmbRol = (gcnew System::Windows::Forms::ComboBox());
 			this->tableLayoutPanel1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -147,6 +147,15 @@ namespace HOSPITALENRIQUEGARCES {
 			this->tableLayoutPanel1->Size = System::Drawing::Size(643, 330);
 			this->tableLayoutPanel1->TabIndex = 2;
 			// 
+			// txtApellido
+			// 
+			this->txtApellido->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->txtApellido->Location = System::Drawing::Point(228, 111);
+			this->txtApellido->Name = L"txtApellido";
+			this->txtApellido->Size = System::Drawing::Size(358, 34);
+			this->txtApellido->TabIndex = 11;
+			// 
 			// txtNombre
 			// 
 			this->txtNombre->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
@@ -178,19 +187,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->txtCedula->Size = System::Drawing::Size(358, 34);
 			this->txtCedula->TabIndex = 1;
 			// 
-			// label3
-			// 
-			this->label3->AutoSize = true;
-			this->label3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
-				static_cast<System::Int32>(static_cast<System::Byte>(64)));
-			this->label3->Location = System::Drawing::Point(3, 162);
-			this->label3->Name = L"label3";
-			this->label3->Size = System::Drawing::Size(156, 28);
-			this->label3->TabIndex = 3;
-			this->label3->Text = L"Rol Hospitalario:";
-			// 
 			// label4
 			// 
 			this->label4->AutoSize = true;
@@ -203,45 +199,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->label4->Size = System::Drawing::Size(97, 28);
 			this->label4->TabIndex = 4;
 			this->label4->Text = L"Nombres:";
-			// 
-			// label2
-			// 
-			this->label2->AutoSize = true;
-			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
-				static_cast<System::Int32>(static_cast<System::Byte>(64)));
-			this->label2->Location = System::Drawing::Point(3, 216);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(207, 28);
-			this->label2->TabIndex = 5;
-			this->label2->Text = L"Contraseña de Acceso:";
-			// 
-			// txtContrasena
-			// 
-			this->txtContrasena->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->txtContrasena->Location = System::Drawing::Point(228, 219);
-			this->txtContrasena->Name = L"txtContrasena";
-			this->txtContrasena->PasswordChar = '*';
-			this->txtContrasena->Size = System::Drawing::Size(358, 34);
-			this->txtContrasena->TabIndex = 7;
-			this->txtContrasena->UseSystemPasswordChar = true;
-			// 
-			// cmbRol
-			// 
-			this->cmbRol->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->cmbRol->FormattingEnabled = true;
-			this->cmbRol->Items->AddRange(gcnew cli::array< System::Object^  >(5) {
-				L"Administrador", L"Médico", L"Enfermero", L"Boticario",
-					L"Paciente"
-			});
-			this->cmbRol->Location = System::Drawing::Point(228, 165);
-			this->cmbRol->Name = L"cmbRol";
-			this->cmbRol->Size = System::Drawing::Size(358, 36);
-			this->cmbRol->TabIndex = 8;
-			this->cmbRol->SelectedIndexChanged += gcnew System::EventHandler(this, &FrmAdminCrear::cmbRol_SelectedIndexChanged);
 			// 
 			// btnGuardar
 			// 
@@ -273,14 +230,54 @@ namespace HOSPITALENRIQUEGARCES {
 			this->label5->Text = L"Apellidos:";
 			this->label5->Click += gcnew System::EventHandler(this, &FrmAdminCrear::label5_Click);
 			// 
-			// txtApellido
+			// txtContrasena
 			// 
-			this->txtApellido->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->txtContrasena->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtApellido->Location = System::Drawing::Point(228, 111);
-			this->txtApellido->Name = L"txtApellido";
-			this->txtApellido->Size = System::Drawing::Size(358, 34);
-			this->txtApellido->TabIndex = 11;
+			this->txtContrasena->Location = System::Drawing::Point(228, 219);
+			this->txtContrasena->Name = L"txtContrasena";
+			this->txtContrasena->PasswordChar = '*';
+			this->txtContrasena->Size = System::Drawing::Size(358, 34);
+			this->txtContrasena->TabIndex = 7;
+			this->txtContrasena->UseSystemPasswordChar = true;
+			// 
+			// label3
+			// 
+			this->label3->AutoSize = true;
+			this->label3->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label3->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
+				static_cast<System::Int32>(static_cast<System::Byte>(64)));
+			this->label3->Location = System::Drawing::Point(3, 162);
+			this->label3->Name = L"label3";
+			this->label3->Size = System::Drawing::Size(156, 28);
+			this->label3->TabIndex = 3;
+			this->label3->Text = L"Rol Hospitalario:";
+			// 
+			// label2
+			// 
+			this->label2->AutoSize = true;
+			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->label2->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
+				static_cast<System::Int32>(static_cast<System::Byte>(64)));
+			this->label2->Location = System::Drawing::Point(3, 216);
+			this->label2->Name = L"label2";
+			this->label2->Size = System::Drawing::Size(207, 28);
+			this->label2->TabIndex = 5;
+			this->label2->Text = L"Contraseña de Acceso:";
+			// 
+			// cmbRol
+			// 
+			this->cmbRol->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+				static_cast<System::Byte>(0)));
+			this->cmbRol->FormattingEnabled = true;
+			this->cmbRol->Items->AddRange(gcnew cli::array< System::Object^  >(4) { L"Administrador", L"Médico", L"Enfermero", L"Paciente" });
+			this->cmbRol->Location = System::Drawing::Point(228, 165);
+			this->cmbRol->Name = L"cmbRol";
+			this->cmbRol->Size = System::Drawing::Size(358, 36);
+			this->cmbRol->TabIndex = 8;
+			this->cmbRol->SelectedIndexChanged += gcnew System::EventHandler(this, &FrmAdminCrear::cmbRol_SelectedIndexChanged);
 			// 
 			// FrmAdminCrear
 			// 

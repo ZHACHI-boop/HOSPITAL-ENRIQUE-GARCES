@@ -4,4 +4,5 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="HOSPITAL-ENRIQUE-GARCES/HOSPITAL-ENRIQUE-GARCES.vcxproj" />
+  <Project Path="HOSPITAL_ENRIQUE_GARCES_Instalador/HOSPITAL_ENRIQUE_GARCES_Instalador.vdproj" Type="Installer" />
 </Solution>

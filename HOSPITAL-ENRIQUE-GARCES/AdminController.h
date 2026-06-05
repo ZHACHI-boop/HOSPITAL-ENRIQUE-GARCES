@@ -1,6 +1,5 @@
 #pragma once
 #include "Usuario.h" // Subimos una carpeta y entramos a Models
-
 using namespace System;
 using namespace System::IO;
 using namespace System::Collections::Generic;

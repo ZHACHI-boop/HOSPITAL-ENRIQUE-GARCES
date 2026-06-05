@@ -109,9 +109,9 @@ namespace HOSPITALENRIQUEGARCES {
 				static_cast<System::Int32>(static_cast<System::Byte>(64)));
 			this->lblUsuario->Location = System::Drawing::Point(113, 106);
 			this->lblUsuario->Name = L"lblUsuario";
-			this->lblUsuario->Size = System::Drawing::Size(197, 31);
+			this->lblUsuario->Size = System::Drawing::Size(100, 31);
 			this->lblUsuario->TabIndex = 1;
-			this->lblUsuario->Text = L"Usuario o Cédula:";
+			this->lblUsuario->Text = L"Usuario:";
 			this->lblUsuario->Click += gcnew System::EventHandler(this, &FrmLogin::lblUsuario_Click);
 			// 
 			// lblPassword
@@ -155,7 +155,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnIngresar->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnIngresar->ForeColor = System::Drawing::Color::White;
-			this->btnIngresar->Location = System::Drawing::Point(161, 323);
+			this->btnIngresar->Location = System::Drawing::Point(181, 323);
 			this->btnIngresar->Name = L"btnIngresar";
 			this->btnIngresar->Size = System::Drawing::Size(222, 52);
 			this->btnIngresar->TabIndex = 5;
@@ -169,7 +169,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnCancelar->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, static_cast<System::Drawing::FontStyle>(((System::Drawing::FontStyle::Bold | System::Drawing::FontStyle::Italic)
 				| System::Drawing::FontStyle::Underline)), System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
 			this->btnCancelar->ForeColor = System::Drawing::Color::RoyalBlue;
-			this->btnCancelar->Location = System::Drawing::Point(161, 381);
+			this->btnCancelar->Location = System::Drawing::Point(181, 381);
 			this->btnCancelar->Name = L"btnCancelar";
 			this->btnCancelar->Size = System::Drawing::Size(222, 47);
 			this->btnCancelar->TabIndex = 6;
