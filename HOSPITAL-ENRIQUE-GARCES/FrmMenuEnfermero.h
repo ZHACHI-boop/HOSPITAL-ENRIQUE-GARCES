@@ -1,5 +1,4 @@
 #pragma once
-#include "FrmEnfermeroAlertas.h"
 #include "FrmEnfermeroFichas.h"
 #include "FrmEnfermeroSignos.h"
 namespace HOSPITALENRIQUEGARCES {
@@ -40,7 +39,7 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Windows::Forms::FlowLayoutPanel^ flowLayoutPanel1;
 	private: System::Windows::Forms::Button^ btnTriajePacientes;
 
-	private: System::Windows::Forms::Button^ btnControlMedicacion;
+
 
 	private: System::Windows::Forms::Button^ btnListaPacientes;
 
@@ -62,7 +61,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->lblTitulo = (gcnew System::Windows::Forms::Label());
 			this->flowLayoutPanel1 = (gcnew System::Windows::Forms::FlowLayoutPanel());
 			this->btnTriajePacientes = (gcnew System::Windows::Forms::Button());
-			this->btnControlMedicacion = (gcnew System::Windows::Forms::Button());
 			this->btnListaPacientes = (gcnew System::Windows::Forms::Button());
 			this->flowLayoutPanel1->SuspendLayout();
 			this->SuspendLayout();
@@ -86,7 +84,6 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			this->flowLayoutPanel1->Anchor = System::Windows::Forms::AnchorStyles::None;
 			this->flowLayoutPanel1->Controls->Add(this->btnTriajePacientes);
-			this->flowLayoutPanel1->Controls->Add(this->btnControlMedicacion);
 			this->flowLayoutPanel1->Controls->Add(this->btnListaPacientes);
 			this->flowLayoutPanel1->FlowDirection = System::Windows::Forms::FlowDirection::TopDown;
 			this->flowLayoutPanel1->Location = System::Drawing::Point(228, 107);
@@ -113,24 +110,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnTriajePacientes->UseVisualStyleBackColor = false;
 			this->btnTriajePacientes->Click += gcnew System::EventHandler(this, &FrmMenuEnfermero::btnTriajePacientes_Click);
 			// 
-			// btnControlMedicacion
-			// 
-			this->btnControlMedicacion->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->btnControlMedicacion->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(15)),
-				static_cast<System::Int32>(static_cast<System::Byte>(36)), static_cast<System::Int32>(static_cast<System::Byte>(97)));
-			this->btnControlMedicacion->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnControlMedicacion->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->btnControlMedicacion->ForeColor = System::Drawing::Color::White;
-			this->btnControlMedicacion->Location = System::Drawing::Point(10, 130);
-			this->btnControlMedicacion->Margin = System::Windows::Forms::Padding(10);
-			this->btnControlMedicacion->Name = L"btnControlMedicacion";
-			this->btnControlMedicacion->Size = System::Drawing::Size(300, 100);
-			this->btnControlMedicacion->TabIndex = 2;
-			this->btnControlMedicacion->Text = L"Administrar Medicación";
-			this->btnControlMedicacion->UseVisualStyleBackColor = false;
-			this->btnControlMedicacion->Click += gcnew System::EventHandler(this, &FrmMenuEnfermero::btnControlMedicacion_Click);
-			// 
 			// btnListaPacientes
 			// 
 			this->btnListaPacientes->Anchor = System::Windows::Forms::AnchorStyles::None;
@@ -140,7 +119,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnListaPacientes->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnListaPacientes->ForeColor = System::Drawing::Color::White;
-			this->btnListaPacientes->Location = System::Drawing::Point(10, 250);
+			this->btnListaPacientes->Location = System::Drawing::Point(10, 130);
 			this->btnListaPacientes->Margin = System::Windows::Forms::Padding(10);
 			this->btnListaPacientes->Name = L"btnListaPacientes";
 			this->btnListaPacientes->Size = System::Drawing::Size(300, 100);
@@ -183,22 +162,7 @@ namespace HOSPITALENRIQUEGARCES {
 
 		ventanaHija->Show();
 	}
-	private: System::Void btnControlMedicacion_Click(System::Object^ sender, System::EventArgs^ e) {
-		FrmEnfermeroAlertas^ ventanaHija = gcnew FrmEnfermeroAlertas();
 
-		ventanaHija->MdiParent = this->MdiParent;
-		ventanaHija->ControlBox = false;
-		ventanaHija->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
-		ventanaHija->StartPosition = System::Windows::Forms::FormStartPosition::Manual;
-
-		int anchoPadre = this->MdiParent->ClientRectangle.Width;
-		int altoPadre = this->MdiParent->ClientRectangle.Height;
-		ventanaHija->Width = static_cast<int>(anchoPadre * 0.85);
-		ventanaHija->Height = static_cast<int>(altoPadre * 0.80);
-		ventanaHija->Location = System::Drawing::Point((anchoPadre - ventanaHija->Width) / 2, (altoPadre - ventanaHija->Height) / 2);
-
-		ventanaHija->Show();
-	}
 	private: System::Void btnListaPacientes_Click(System::Object^ sender, System::EventArgs^ e) {
 		FrmEnfermeroFichas^ ventanaHija = gcnew FrmEnfermeroFichas();
 

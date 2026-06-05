@@ -1,6 +1,6 @@
 #pragma once
 #include "LoginController.h"
-#include "FrmMainContenedor.h"
+ref class FrmMainContenedor;
 namespace HOSPITALENRIQUEGARCES {
 
 	using namespace System;
@@ -78,9 +78,9 @@ namespace HOSPITALENRIQUEGARCES {
 			this->panel1->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(34)), static_cast<System::Int32>(static_cast<System::Byte>(46)),
 				static_cast<System::Int32>(static_cast<System::Byte>(96)));
 			this->panel1->Controls->Add(this->lblTitulo);
-			this->panel1->Location = System::Drawing::Point(-7, 1);
+			this->panel1->Location = System::Drawing::Point(0, -1);
 			this->panel1->Name = L"panel1";
-			this->panel1->Size = System::Drawing::Size(569, 84);
+			this->panel1->Size = System::Drawing::Size(583, 85);
 			this->panel1->TabIndex = 0;
 			// 
 			// lblTitulo
@@ -107,7 +107,7 @@ namespace HOSPITALENRIQUEGARCES {
 				static_cast<System::Byte>(0)));
 			this->lblUsuario->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)));
-			this->lblUsuario->Location = System::Drawing::Point(113, 120);
+			this->lblUsuario->Location = System::Drawing::Point(113, 106);
 			this->lblUsuario->Name = L"lblUsuario";
 			this->lblUsuario->Size = System::Drawing::Size(197, 31);
 			this->lblUsuario->TabIndex = 1;
@@ -121,7 +121,7 @@ namespace HOSPITALENRIQUEGARCES {
 				static_cast<System::Byte>(0)));
 			this->lblPassword->ForeColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(64)), static_cast<System::Int32>(static_cast<System::Byte>(64)),
 				static_cast<System::Int32>(static_cast<System::Byte>(64)));
-			this->lblPassword->Location = System::Drawing::Point(113, 226);
+			this->lblPassword->Location = System::Drawing::Point(113, 210);
 			this->lblPassword->Name = L"lblPassword";
 			this->lblPassword->Size = System::Drawing::Size(270, 31);
 			this->lblPassword->TabIndex = 2;
@@ -132,7 +132,7 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			this->txtUsuario->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtUsuario->Location = System::Drawing::Point(119, 163);
+			this->txtUsuario->Location = System::Drawing::Point(119, 140);
 			this->txtUsuario->Name = L"txtUsuario";
 			this->txtUsuario->Size = System::Drawing::Size(311, 34);
 			this->txtUsuario->TabIndex = 3;
@@ -141,7 +141,7 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			this->txtContrasena->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
-			this->txtContrasena->Location = System::Drawing::Point(119, 260);
+			this->txtContrasena->Location = System::Drawing::Point(119, 244);
 			this->txtContrasena->Name = L"txtContrasena";
 			this->txtContrasena->PasswordChar = '*';
 			this->txtContrasena->Size = System::Drawing::Size(311, 34);
@@ -155,7 +155,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnIngresar->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->btnIngresar->ForeColor = System::Drawing::Color::White;
-			this->btnIngresar->Location = System::Drawing::Point(161, 343);
+			this->btnIngresar->Location = System::Drawing::Point(161, 323);
 			this->btnIngresar->Name = L"btnIngresar";
 			this->btnIngresar->Size = System::Drawing::Size(222, 52);
 			this->btnIngresar->TabIndex = 5;
@@ -169,7 +169,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnCancelar->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, static_cast<System::Drawing::FontStyle>(((System::Drawing::FontStyle::Bold | System::Drawing::FontStyle::Italic)
 				| System::Drawing::FontStyle::Underline)), System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
 			this->btnCancelar->ForeColor = System::Drawing::Color::RoyalBlue;
-			this->btnCancelar->Location = System::Drawing::Point(161, 417);
+			this->btnCancelar->Location = System::Drawing::Point(161, 381);
 			this->btnCancelar->Name = L"btnCancelar";
 			this->btnCancelar->Size = System::Drawing::Size(222, 47);
 			this->btnCancelar->TabIndex = 6;
@@ -181,7 +181,8 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(555, 476);
+			this->ClientSize = System::Drawing::Size(583, 523);
+			this->ControlBox = false;
 			this->Controls->Add(this->btnCancelar);
 			this->Controls->Add(this->btnIngresar);
 			this->Controls->Add(this->txtContrasena);
@@ -210,36 +211,11 @@ namespace HOSPITALENRIQUEGARCES {
 	}
 	private: System::Void lblUsuario_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
-	private: System::Void btnCancelar_Click(System::Object^ sender, System::EventArgs^ e) {
-		if (this->Owner != nullptr) {
-			this->Owner->Show();
-		}
-		this->Close();
-	}
 
-	private: System::Void btnIngresar_Click(System::Object^ sender, System::EventArgs^ e) {
-		String^ user = txtUsuario->Text;
-		String^ pass = txtContrasena->Text;
-		String^ rolResultado = LoginController::ValidarCredenciales(user, pass);
+		   // SOLO DEJAMOS LA DECLARACIÓN (SE QUITA EL CÓDIGO DE ADENTRO):
+	private: System::Void btnCancelar_Click(System::Object^ sender, System::EventArgs^ e);
+	private: System::Void btnIngresar_Click(System::Object^ sender, System::EventArgs^ e);
 
-		if (rolResultado == "VACIO") {
-			MessageBox::Show("Por favor, llene todos los campos del formulario.", "Campos Vacíos", MessageBoxButtons::OK, MessageBoxIcon::Warning);
-		}
-		else if (rolResultado == "ERROR") {
-			MessageBox::Show("Usuario o contraseña incorrectos. Acceso denegado.", "Error de Autenticación", MessageBoxButtons::OK, MessageBoxIcon::Error);
-			txtContrasena->Clear();
-			txtContrasena->Focus();
-		}
-		else {
-			MessageBox::Show("¡Acceso concedido exitosamente!\nBienvenido al sistema.", "Hospital Enrique Garcés", MessageBoxButtons::OK, MessageBoxIcon::Information);
-			FrmMainContenedor^ principal = gcnew FrmMainContenedor(rolResultado);
-			principal->Show();
-			if (this->Owner != nullptr) {
-				this->Owner->Hide();
-			}
-			this->Close();
-		}
-	}
 	private: System::Void FrmLogin_Load(System::Object^ sender, System::EventArgs^ e) {
 	}
 };

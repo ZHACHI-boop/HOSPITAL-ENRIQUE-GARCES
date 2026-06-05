@@ -7,6 +7,8 @@
 #include "FrmMenuBotica.h"
 #include "FrmMenuEnfermero.h"
 #include "FrmMenuPaciente.h"
+ref class FrmLogin;
+ref class FrmPresentacion;
 namespace HOSPITALENRIQUEGARCES {
 
 	using namespace System;
@@ -28,10 +30,11 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Windows::Forms::ToolStripMenuItem^ verCitasDelDíaToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ historialClínicoToolStripMenuItem;
 	private: System::Windows::Forms::ToolStripMenuItem^ emitirRecetaMédicaToolStripMenuItem;
+	private: System::Windows::Forms::ToolStripMenuItem^ cerrarSesionToolStripMenuItem;
 		   System::Windows::Forms::Form^ ventanaHijaActiva;
 
 	public:
-		
+
 		FrmMainContenedor(String^ rol)
 		{
 			InitializeComponent();
@@ -77,7 +80,7 @@ namespace HOSPITALENRIQUEGARCES {
 		/// <summary>
 		/// Variable del diseñador necesaria.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -91,17 +94,18 @@ namespace HOSPITALENRIQUEGARCES {
 			this->menuStrip1 = (gcnew System::Windows::Forms::MenuStrip());
 			this->menuSistema = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->salirToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->cerrarSesionToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuAdmin = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->registrarUsuarioToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->consultarUsuarioToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->bloquearUsuarioToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuMedico = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->menuEnfermero = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->menuPaciente = (gcnew System::Windows::Forms::ToolStripMenuItem());
-			this->menuBotica = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->verCitasDelDíaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->historialClínicoToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->emitirRecetaMédicaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->menuEnfermero = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->menuPaciente = (gcnew System::Windows::Forms::ToolStripMenuItem());
+			this->menuBotica = (gcnew System::Windows::Forms::ToolStripMenuItem());
 			this->menuStrip1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -135,7 +139,10 @@ namespace HOSPITALENRIQUEGARCES {
 			// 
 			// menuSistema
 			// 
-			this->menuSistema->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(1) { this->salirToolStripMenuItem });
+			this->menuSistema->DropDownItems->AddRange(gcnew cli::array< System::Windows::Forms::ToolStripItem^  >(2) {
+				this->salirToolStripMenuItem,
+					this->cerrarSesionToolStripMenuItem
+			});
 			this->menuSistema->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->menuSistema->Name = L"menuSistema";
@@ -145,9 +152,16 @@ namespace HOSPITALENRIQUEGARCES {
 			// salirToolStripMenuItem
 			// 
 			this->salirToolStripMenuItem->Name = L"salirToolStripMenuItem";
-			this->salirToolStripMenuItem->Size = System::Drawing::Size(126, 28);
+			this->salirToolStripMenuItem->Size = System::Drawing::Size(195, 28);
 			this->salirToolStripMenuItem->Text = L"Salir";
 			this->salirToolStripMenuItem->Click += gcnew System::EventHandler(this, &FrmMainContenedor::salirToolStripMenuItem_Click);
+			// 
+			// cerrarSesionToolStripMenuItem
+			// 
+			this->cerrarSesionToolStripMenuItem->Name = L"cerrarSesionToolStripMenuItem";
+			this->cerrarSesionToolStripMenuItem->Size = System::Drawing::Size(195, 28);
+			this->cerrarSesionToolStripMenuItem->Text = L"Cerrar Sesion";
+			this->cerrarSesionToolStripMenuItem->Click += gcnew System::EventHandler(this, &FrmMainContenedor::cerrarSesionToolStripMenuItem_Click);
 			// 
 			// menuAdmin
 			// 
@@ -195,6 +209,24 @@ namespace HOSPITALENRIQUEGARCES {
 			this->menuMedico->Text = L"Médico";
 			this->menuMedico->Click += gcnew System::EventHandler(this, &FrmMainContenedor::médicoToolStripMenuItem_Click);
 			// 
+			// verCitasDelDíaToolStripMenuItem
+			// 
+			this->verCitasDelDíaToolStripMenuItem->Name = L"verCitasDelDíaToolStripMenuItem";
+			this->verCitasDelDíaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
+			this->verCitasDelDíaToolStripMenuItem->Text = L"Ver Citas del Día";
+			// 
+			// historialClínicoToolStripMenuItem
+			// 
+			this->historialClínicoToolStripMenuItem->Name = L"historialClínicoToolStripMenuItem";
+			this->historialClínicoToolStripMenuItem->Size = System::Drawing::Size(254, 28);
+			this->historialClínicoToolStripMenuItem->Text = L"Historial Clínico";
+			// 
+			// emitirRecetaMédicaToolStripMenuItem
+			// 
+			this->emitirRecetaMédicaToolStripMenuItem->Name = L"emitirRecetaMédicaToolStripMenuItem";
+			this->emitirRecetaMédicaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
+			this->emitirRecetaMédicaToolStripMenuItem->Text = L"Emitir Receta Médica";
+			// 
 			// menuEnfermero
 			// 
 			this->menuEnfermero->Font = (gcnew System::Drawing::Font(L"Segoe UI", 10.2F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
@@ -219,29 +251,13 @@ namespace HOSPITALENRIQUEGARCES {
 			this->menuBotica->Size = System::Drawing::Size(91, 27);
 			this->menuBotica->Text = L"Boticario";
 			// 
-			// verCitasDelDíaToolStripMenuItem
-			// 
-			this->verCitasDelDíaToolStripMenuItem->Name = L"verCitasDelDíaToolStripMenuItem";
-			this->verCitasDelDíaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
-			this->verCitasDelDíaToolStripMenuItem->Text = L"Ver Citas del Día";
-			// 
-			// historialClínicoToolStripMenuItem
-			// 
-			this->historialClínicoToolStripMenuItem->Name = L"historialClínicoToolStripMenuItem";
-			this->historialClínicoToolStripMenuItem->Size = System::Drawing::Size(254, 28);
-			this->historialClínicoToolStripMenuItem->Text = L"Historial Clínico";
-			// 
-			// emitirRecetaMédicaToolStripMenuItem
-			// 
-			this->emitirRecetaMédicaToolStripMenuItem->Name = L"emitirRecetaMédicaToolStripMenuItem";
-			this->emitirRecetaMédicaToolStripMenuItem->Size = System::Drawing::Size(254, 28);
-			this->emitirRecetaMédicaToolStripMenuItem->Text = L"Emitir Receta Médica";
-			// 
 			// FrmMainContenedor
 			// 
 			this->AutoScaleDimensions = System::Drawing::SizeF(8, 16);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->BackColor = System::Drawing::Color::Gainsboro;
+			this->BackgroundImage = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"$this.BackgroundImage")));
+			this->BackgroundImageLayout = System::Windows::Forms::ImageLayout::Stretch;
 			this->ClientSize = System::Drawing::Size(617, 398);
 			this->Controls->Add(this->lblTitulo);
 			this->Controls->Add(this->menuStrip1);
@@ -251,7 +267,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->Name = L"FrmMainContenedor";
 			this->Text = L"FrmMainContenedor";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
-			this->FormClosed += gcnew System::Windows::Forms::FormClosedEventHandler(this, &FrmMainContenedor::FrmMainContenedor_FormClosed);
+			this->FormClosing += gcnew System::Windows::Forms::FormClosingEventHandler(this, &FrmMainContenedor::FrmMainContenedor_FormClosing);
 			this->Load += gcnew System::EventHandler(this, &FrmMainContenedor::FrmMainContenedor_Load);
 			this->Resize += gcnew System::EventHandler(this, &FrmMainContenedor::FrmMainContenedor_Resize);
 			this->menuStrip1->ResumeLayout(false);
@@ -263,10 +279,7 @@ namespace HOSPITALENRIQUEGARCES {
 #pragma endregion
 	private: System::Void médicoToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
 	}
-	private: System::Void FrmMainContenedor_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
-
-		Application::Exit();
-	}
+	
 	private: System::Void FrmMainContenedor_Load(System::Object^ sender, System::EventArgs^ e) {
 
 		// 1. APAGADO GENERAL DE SEGURIDAD
@@ -285,9 +298,7 @@ namespace HOSPITALENRIQUEGARCES {
 
 		// 2. EVALUACIÓN DEL ROL Y CARGA DEL DASHBOARD CORRESPONDIENTE
 		// Usamos switch-case para ramificar de forma limpia el flujo del programa
-		switch (this->rolUsuario[0]) // Evaluamos por caracteres o directamente con estructuras IF si prefieres Strings complejos
-		{
-		}
+		
 
 		// Nota: Como en C++/CLI evaluar un String^ en un switch nativo puede requerir mapeos, 
 		// la forma más segura, robusta y libre de errores de compilación es usar bloques IF-ELSE con cadenas exactas:
@@ -417,7 +428,8 @@ namespace HOSPITALENRIQUEGARCES {
 		ventanaHija->Show();
 	}
 	private: System::Void salirToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e) {
-		Application::Exit();
+		// En lugar de salir abruptamente, invocamos el intento de cierre formal del formulario
+		this->Close();
 	}
 	private: System::Void FrmMainContenedor_Resize(System::Object^ sender, System::EventArgs^ e) {
 		if (this->WindowState == FormWindowState::Minimized) return;
@@ -484,5 +496,22 @@ namespace HOSPITALENRIQUEGARCES {
 		this->ventanaHijaActiva = ventanaHija;
 		ventanaHija->Show();
 	}
+	private: System::Void FrmMainContenedor_FormClosing(System::Object^ sender, System::Windows::Forms::FormClosingEventArgs^ e) {
+		// Preguntamos de forma institucional antes de destruir el proceso
+		System::Windows::Forms::DialogResult resultado = MessageBox::Show(
+			L"¿Está seguro de que desea salir del Sistema Hospitalario?\nAsegúrese de haber guardado todos sus cambios.",
+			L"Confirmación de Salida",
+			MessageBoxButtons::YesNo,
+			MessageBoxIcon::Warning);
+
+		if (resultado == System::Windows::Forms::DialogResult::No) {
+			// Como ahora 'e' es del tipo correcto, cancelamos el cierre de forma directa y limpia
+			e->Cancel = true;
+		}
+		// Si elige "Sí", permitimos que el formulario continúe su destrucción natural
+	}
+	private: System::Void FrmMainContenedor_FormClosed(System::Object^ sender, System::Windows::Forms::FormClosedEventArgs^ e) {
+	}
+	private: System::Void cerrarSesionToolStripMenuItem_Click(System::Object^ sender, System::EventArgs^ e);
 };
 }

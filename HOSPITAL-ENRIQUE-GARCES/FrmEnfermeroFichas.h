@@ -1,7 +1,7 @@
 #pragma once
-
+#include "EnfermeroController.h"
 namespace HOSPITALENRIQUEGARCES {
-
+	ref class FrmMenuEnfermero;
 	using namespace System;
 	using namespace System::ComponentModel;
 	using namespace System::Collections;
@@ -140,6 +140,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnActualizar->TabIndex = 12;
 			this->btnActualizar->Text = L"Actualizar Lista";
 			this->btnActualizar->UseVisualStyleBackColor = false;
+			this->btnActualizar->Click += gcnew System::EventHandler(this, &FrmEnfermeroFichas::btnActualizar_Click);
 			// 
 			// btnRegresar
 			// 
@@ -178,5 +179,51 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Void btnRegresar_Click(System::Object^ sender, System::EventArgs^ e) {
 		this->Close();
 	}
+	private: System::Void FrmEnfermeroFichas_Load(System::Object^ sender, System::EventArgs^ e) {
+		CargarListaEspera();
+	}
+
+	private: System::Void btnActualizar_Click(System::Object^ sender, System::EventArgs^ e) {
+		CargarListaEspera();
+	}
+
+	private: void CargarListaEspera() {
+		// Reemplaza 'dgvMonitor' por el nombre de tu DataGridView si es diferente
+		dgvPacientesEspera->Rows->Clear();
+		String^ archivoCitas = "citas.txt";
+
+		if (!System::IO::File::Exists(archivoCitas)) return;
+
+		try {
+			System::IO::StreamReader^ lector = gcnew System::IO::StreamReader(archivoCitas);
+			String^ linea;
+			int turno = 1;
+
+			while ((linea = lector->ReadLine()) != nullptr) {
+				if (String::IsNullOrWhiteSpace(linea)) continue;
+
+				// Formato: Cedula;Nombre;Apellido;Fecha;Hora;Sintoma;Estado
+				array<String^>^ partes = linea->Split(';');
+				if (partes->Length >= 7) {
+					String^ paciente = partes[1] + " " + partes[2];
+					String^ motivo = partes[5];
+					String^ estado = partes[6]->Trim()->ToUpper();
+
+					// Filtrado elástico: solo mostramos pacientes pendientes por atención médica
+					if (estado == "PENDIENTE" || estado == "TRIAJADO") {
+						// Columnas: Turno, Nombre, Tiempo Estimado, Síntoma/Motivo
+						dgvPacientesEspera->Rows->Add("T-" + turno.ToString(), paciente, "10-15 min", motivo);
+						turno++;
+					}
+				}
+			}
+			lector->Close();
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Error al cargar la lista de espera: " + ex->Message, "Error de Archivo", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
+	}
+
+
 };
 }

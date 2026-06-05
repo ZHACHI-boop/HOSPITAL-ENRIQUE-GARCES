@@ -40,7 +40,7 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Windows::Forms::FlowLayoutPanel^ flowLayoutPanel1;
 	private: System::Windows::Forms::Button^ btnAgendarCita;
 	private: System::Windows::Forms::Button^ btnMisConsultas;
-	private: System::Windows::Forms::Button^ btnFacturacionPaciente;
+
 	protected:
 
 	private:
@@ -60,7 +60,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->flowLayoutPanel1 = (gcnew System::Windows::Forms::FlowLayoutPanel());
 			this->btnAgendarCita = (gcnew System::Windows::Forms::Button());
 			this->btnMisConsultas = (gcnew System::Windows::Forms::Button());
-			this->btnFacturacionPaciente = (gcnew System::Windows::Forms::Button());
 			this->flowLayoutPanel1->SuspendLayout();
 			this->SuspendLayout();
 			// 
@@ -85,11 +84,10 @@ namespace HOSPITALENRIQUEGARCES {
 			this->flowLayoutPanel1->Anchor = System::Windows::Forms::AnchorStyles::None;
 			this->flowLayoutPanel1->Controls->Add(this->btnAgendarCita);
 			this->flowLayoutPanel1->Controls->Add(this->btnMisConsultas);
-			this->flowLayoutPanel1->Controls->Add(this->btnFacturacionPaciente);
 			this->flowLayoutPanel1->FlowDirection = System::Windows::Forms::FlowDirection::TopDown;
 			this->flowLayoutPanel1->Location = System::Drawing::Point(226, 114);
 			this->flowLayoutPanel1->Name = L"flowLayoutPanel1";
-			this->flowLayoutPanel1->Size = System::Drawing::Size(323, 368);
+			this->flowLayoutPanel1->Size = System::Drawing::Size(323, 353);
 			this->flowLayoutPanel1->TabIndex = 8;
 			// 
 			// btnAgendarCita
@@ -127,24 +125,6 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnMisConsultas->Text = L"Mis Consultas Pasadas";
 			this->btnMisConsultas->UseVisualStyleBackColor = false;
 			this->btnMisConsultas->Click += gcnew System::EventHandler(this, &FrmMenuPaciente::btnMisConsultas_Click);
-			// 
-			// btnFacturacionPaciente
-			// 
-			this->btnFacturacionPaciente->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->btnFacturacionPaciente->BackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(15)),
-				static_cast<System::Int32>(static_cast<System::Byte>(36)), static_cast<System::Int32>(static_cast<System::Byte>(97)));
-			this->btnFacturacionPaciente->Cursor = System::Windows::Forms::Cursors::Hand;
-			this->btnFacturacionPaciente->Font = (gcnew System::Drawing::Font(L"Segoe UI Semibold", 13.8F, System::Drawing::FontStyle::Bold,
-				System::Drawing::GraphicsUnit::Point, static_cast<System::Byte>(0)));
-			this->btnFacturacionPaciente->ForeColor = System::Drawing::Color::White;
-			this->btnFacturacionPaciente->Location = System::Drawing::Point(10, 250);
-			this->btnFacturacionPaciente->Margin = System::Windows::Forms::Padding(10);
-			this->btnFacturacionPaciente->Name = L"btnFacturacionPaciente";
-			this->btnFacturacionPaciente->Size = System::Drawing::Size(300, 100);
-			this->btnFacturacionPaciente->TabIndex = 3;
-			this->btnFacturacionPaciente->Text = L"Facturación y Pagos";
-			this->btnFacturacionPaciente->UseVisualStyleBackColor = false;
-			this->btnFacturacionPaciente->Click += gcnew System::EventHandler(this, &FrmMenuPaciente::btnFacturacionPaciente_Click);
 			// 
 			// FrmMenuPaciente
 			// 

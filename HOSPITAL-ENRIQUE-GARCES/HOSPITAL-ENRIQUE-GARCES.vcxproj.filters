@@ -129,9 +129,6 @@
     <ClCompile Include="FrmEnfermeroFichas.cpp">
       <Filter>Archivos de origen\Views\VentanasItems</Filter>
     </ClCompile>
-    <ClCompile Include="FrmEnfermeroAlertas.cpp">
-      <Filter>Archivos de origen\Views\VentanasItems</Filter>
-    </ClCompile>
     <ClCompile Include="FrmPacienteHistoria.cpp">
       <Filter>Archivos de origen\Views\VentanasItems</Filter>
     </ClCompile>
@@ -149,6 +146,9 @@
     </ClCompile>
     <ClCompile Include="FrmBoticaReporte.cpp">
       <Filter>Archivos de origen\Views\VentanasItems</Filter>
+    </ClCompile>
+    <ClCompile Include="Triaje.cpp">
+      <Filter>Archivos de origen\Models</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -233,16 +233,10 @@
     <ClInclude Include="FrmEnfermeroFichas.h">
       <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
     </ClInclude>
-    <ClInclude Include="FrmEnfermeroAlertas.h">
-      <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
-    </ClInclude>
     <ClInclude Include="FrmPacienteHistoria.h">
       <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
     </ClInclude>
     <ClInclude Include="FrmPacienteDatos.h">
-      <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
-    </ClInclude>
-    <ClInclude Include="FrmPacienteInfoHospital.h">
       <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
     </ClInclude>
     <ClInclude Include="FrmBoticaInventario.h">
@@ -253,6 +247,9 @@
     </ClInclude>
     <ClInclude Include="FrmBoticaReporte.h">
       <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
+    </ClInclude>
+    <ClInclude Include="Triaje.h">
+      <Filter>Archivos de encabezado\Models</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
 #pragma once
+#include "LoginController.h" 
 
 namespace HOSPITALENRIQUEGARCES {
 
@@ -18,9 +19,6 @@ namespace HOSPITALENRIQUEGARCES {
 		FrmPacienteHistoria(void)
 		{
 			InitializeComponent();
-			//
-			//TODO: agregar código de constructor aquí
-			//
 		}
 
 	protected:
@@ -42,13 +40,12 @@ namespace HOSPITALENRIQUEGARCES {
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ Column4;
 	private: System::Windows::Forms::Button^ btnVerRecetaAsociada;
 	private: System::Windows::Forms::Button^ btnRegresar;
-	protected:
 
 	private:
 		/// <summary>
 		/// Variable del diseñador necesaria.
 		/// </summary>
-		System::ComponentModel::Container ^components;
+		System::ComponentModel::Container^ components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
@@ -85,8 +82,9 @@ namespace HOSPITALENRIQUEGARCES {
 			this->dgvMisConsultas->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvMisConsultas->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvMisConsultas->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->dgvMisConsultas->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(4) {
+			this->dgvMisConsultas->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^ >(4) {
 				this->Column1,
 					this->Column2, this->Column3, this->Column4
 			});
@@ -94,7 +92,8 @@ namespace HOSPITALENRIQUEGARCES {
 			this->dgvMisConsultas->Name = L"dgvMisConsultas";
 			this->dgvMisConsultas->RowHeadersWidth = 51;
 			this->dgvMisConsultas->RowTemplate->Height = 24;
-			this->dgvMisConsultas->Size = System::Drawing::Size(955, 150);
+			this->dgvMisConsultas->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->dgvMisConsultas->Size = System::Drawing::Size(955, 380);
 			this->dgvMisConsultas->TabIndex = 5;
 			// 
 			// Column1
@@ -102,28 +101,24 @@ namespace HOSPITALENRIQUEGARCES {
 			this->Column1->HeaderText = L"Fecha";
 			this->Column1->MinimumWidth = 6;
 			this->Column1->Name = L"Column1";
-			this->Column1->Width = 125;
 			// 
 			// Column2
 			// 
 			this->Column2->HeaderText = L"Especialidad";
 			this->Column2->MinimumWidth = 6;
 			this->Column2->Name = L"Column2";
-			this->Column2->Width = 125;
 			// 
 			// Column3
 			// 
 			this->Column3->HeaderText = L"Médico Tratante";
 			this->Column3->MinimumWidth = 6;
 			this->Column3->Name = L"Column3";
-			this->Column3->Width = 125;
 			// 
 			// Column4
 			// 
 			this->Column4->HeaderText = L"Diagnóstico Inicial";
 			this->Column4->MinimumWidth = 6;
 			this->Column4->Name = L"Column4";
-			this->Column4->Width = 125;
 			// 
 			// btnVerRecetaAsociada
 			// 
@@ -139,6 +134,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->btnVerRecetaAsociada->TabIndex = 21;
 			this->btnVerRecetaAsociada->Text = L"Ver Receta Médica";
 			this->btnVerRecetaAsociada->UseVisualStyleBackColor = false;
+			this->btnVerRecetaAsociada->Click += gcnew System::EventHandler(this, &FrmPacienteHistoria::btnVerRecetaAsociada_Click);
 			// 
 			// btnRegresar
 			// 
@@ -168,14 +164,129 @@ namespace HOSPITALENRIQUEGARCES {
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->Name = L"FrmPacienteHistoria";
 			this->Text = L"FrmPacienteHistoria";
+			this->Load += gcnew System::EventHandler(this, &FrmPacienteHistoria::FrmPacienteHistoria_Load);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->dgvMisConsultas))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
 
 		}
 #pragma endregion
+
 	private: System::Void btnRegresar_Click(System::Object^ sender, System::EventArgs^ e) {
-		this->Close();
+		this->Close(); // Cierra esta ventana elástica y expone el Dashboard de fondo
 	}
-};
+
+		   // EVENTO LOAD: LECTURA ÚNICA Y SEGURA DE VARIABLES
+	private: System::Void FrmPacienteHistoria_Load(System::Object^ sender, System::EventArgs^ e) {
+		dgvMisConsultas->Rows->Clear();
+
+		// Forzamos al DataGridView a ajustarse automáticamente de forma elástica
+		dgvMisConsultas->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+
+		// SOLUCIÓN: Declaramos localmente la variable por primera vez aquí con "String^"
+		String^ cedulaLogueada = SesionActual::Cedula;
+
+		if (String::IsNullOrEmpty(cedulaLogueada)) {
+			MessageBox::Show(L"No se ha ingresado ninguna cédula previa. Por favor, agende una cita primero para registrar sus datos.",
+				L"Historial Vacío", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		String^ nombreArchivo = "citas.txt";
+
+		if (System::IO::File::Exists(nombreArchivo)) {
+			try {
+				System::IO::StreamReader^ lector = gcnew System::IO::StreamReader(nombreArchivo);
+				String^ linea;
+
+				while ((linea = lector->ReadLine()) != nullptr) {
+					if (String::IsNullOrWhiteSpace(linea)) continue;
+
+					// Estructura: Cédula[0]; Nombre[1]; Especialidad[2]; Médico[3]; Fecha[4]; Hora[5]; Estado[6]
+					array<String^>^ partes = linea->Split(';');
+
+					if (partes->Length >= 7) {
+						String^ cedulaCita = partes[0]->Trim();
+						String^ especialidad = partes[2]->Trim();
+						String^ medico = partes[3]->Trim();
+						String^ fecha = partes[4]->Trim();
+						String^ estado = partes[6]->Trim();
+
+						// FILTRADO: Solo consultas de este paciente que ya fueron marcadas como "Atendido" por el médico
+						if (cedulaCita == cedulaLogueada && estado->ToUpper() == "ATENDIDO") {
+							// Agregamos el renglón directamente respetando las 4 columnas de tu diseño
+							dgvMisConsultas->Rows->Add(fecha, especialidad, medico, L"Consulta Concluida");
+						}
+					}
+				}
+				lector->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show(L"Error al leer la base de datos de citas: " + ex->Message, L"Error de Archivo",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+	}
+
+		   // EVENTO PARA LEER LA RECETA MÉDICA ASOCIADA
+	private: System::Void btnVerRecetaAsociada_Click(System::Object^ sender, System::EventArgs^ e) {
+		// Validamos que el paciente haya seleccionado una consulta de la tabla
+		if (dgvMisConsultas->CurrentRow == nullptr || dgvMisConsultas->CurrentRow->Cells[0]->Value == nullptr) {
+			MessageBox::Show(L"Por favor, seleccione una consulta de la lista para ver su receta.",
+				L"Selección Requerida", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+			return;
+		}
+
+		// Extraemos los datos clave de la fila seleccionada
+		String^ fechaConsulta = dgvMisConsultas->CurrentRow->Cells[0]->Value->ToString();
+		String^ cedulaPaciente = SesionActual::Cedula;
+		String^ archivoRecetas = "recetas.txt";
+		bool recetaEncontrada = false;
+
+		if (System::IO::File::Exists(archivoRecetas)) {
+			try {
+				System::IO::StreamReader^ lector = gcnew System::IO::StreamReader(archivoRecetas);
+				String^ linea;
+
+				while ((linea = lector->ReadLine()) != nullptr) {
+					if (String::IsNullOrWhiteSpace(linea)) continue;
+
+					// Estructura para recetas: Cédula;Nombre;Fecha;Diagnóstico;Medicamentos
+					array<String^>^ partes = linea->Split(';');
+					if (partes->Length >= 5) {
+						if (partes[0]->Trim() == cedulaPaciente && partes[2]->Trim() == fechaConsulta) {
+
+							String^ diagnostico = partes[3]->Trim();
+							String^ medicinas = partes[4]->Trim()->Replace("|", "\n- "); // Formateamos saltos de línea
+
+							MessageBox::Show(L"--- HOSPITAL ENRIQUE GARCÉS ---\n" +
+								L"Paciente Cédula: " + cedulaPaciente + L"\n" +
+								L"Fecha de Emisión: " + fechaConsulta + L"\n\n" +
+								L"DIAGNÓSTICO:\n" + diagnostico + L"\n\n" +
+								L"PRESCRIPCIÓN:\n- " + medicinas,
+								L"Receta Médica Digital", MessageBoxButtons::OK, MessageBoxIcon::Information);
+
+							recetaEncontrada = true;
+							break;
+						}
+					}
+				}
+				lector->Close();
+
+				if (!recetaEncontrada) {
+					MessageBox::Show(L"No se encontró una receta grabada para la consulta del " + fechaConsulta + L".\nEs posible que solo se haya registrado la atención inicial.",
+						L"Sin Registro de Medicación", MessageBoxButtons::OK, MessageBoxIcon::Information);
+				}
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show(L"Error al abrir el módulo de recetas: " + ex->Message, L"Error de Lectura",
+					MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+		else {
+			MessageBox::Show(L"Aún no se han emitido recetas médicas en el sistema hospitalario.", L"Archivo Inexistente",
+				MessageBoxButtons::OK, MessageBoxIcon::Information);
+		}
+	}
+	};
 }

@@ -1,5 +1,5 @@
 #pragma once
-
+#include "LoginController.h"
 namespace HOSPITALENRIQUEGARCES {
 
 	using namespace System;
@@ -87,6 +87,7 @@ namespace HOSPITALENRIQUEGARCES {
 			this->dgvFacturas->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
+			this->dgvFacturas->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 			this->dgvFacturas->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->dgvFacturas->Columns->AddRange(gcnew cli::array< System::Windows::Forms::DataGridViewColumn^  >(5) {
 				this->Column1,
@@ -104,35 +105,30 @@ namespace HOSPITALENRIQUEGARCES {
 			this->Column1->HeaderText = L"Nº Factura";
 			this->Column1->MinimumWidth = 6;
 			this->Column1->Name = L"Column1";
-			this->Column1->Width = 125;
 			// 
 			// Column2
 			// 
 			this->Column2->HeaderText = L"Fecha Emisión";
 			this->Column2->MinimumWidth = 6;
 			this->Column2->Name = L"Column2";
-			this->Column2->Width = 125;
 			// 
 			// Column3
 			// 
 			this->Column3->HeaderText = L"Concepto (Consulta/Exámenes)";
 			this->Column3->MinimumWidth = 6;
 			this->Column3->Name = L"Column3";
-			this->Column3->Width = 125;
 			// 
 			// Column4
 			// 
 			this->Column4->HeaderText = L"Total a Pagar";
 			this->Column4->MinimumWidth = 6;
 			this->Column4->Name = L"Column4";
-			this->Column4->Width = 125;
 			// 
 			// Column5
 			// 
 			this->Column5->HeaderText = L"Estado (Pagado/Pendiente)";
 			this->Column5->MinimumWidth = 6;
 			this->Column5->Name = L"Column5";
-			this->Column5->Width = 125;
 			// 
 			// btnPagar
 			// 
@@ -183,8 +179,110 @@ namespace HOSPITALENRIQUEGARCES {
 
 		}
 #pragma endregion
+
+		// 1. INCLUSIÓN DE LA SESIÓN GLOBAL
+#include "LoginController.h"
+
 	private: System::Void btnRegresar_Click(System::Object^ sender, System::EventArgs^ e) {
-		this->Close();
+		this->Close(); // Cierra de forma elástica la ventana y expone el panel de fondo
+	}
+
+		   // 2. EVENTO LOAD: REUTILIZA CITAS.TXT PARA GENERAR ÓRDENES DE COBRO AUTOMÁTICAS
+	private: System::Void FrmPacienteInfoHospital_Load(System::Object^ sender, System::EventArgs^ e) {
+		// Limpiamos las filas que vengan del diseñador visual
+		dgvFacturas->Rows->Clear();
+
+		// Ajuste elástico de las columnas al ancho del Form
+		dgvFacturas->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
+
+		// Recuperamos la cédula que se guardó al agendar la cita
+		String^ cedulaLogueada = SesionActual::Cedula;
+
+		if (String::IsNullOrEmpty(cedulaLogueada)) {
+			MessageBox::Show(L"No se ha registrado ninguna cédula previa en esta sesión. Por favor, agende una cita primero.",
+				L"Estado de Cuenta Vacío", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		String^ nombreArchivo = "citas.txt";
+		int contadorFactura = 5204; // Secuencial inicial ficticio para simular facturas del hospital
+
+		if (System::IO::File::Exists(nombreArchivo)) {
+			try {
+				System::IO::StreamReader^ lector = gcnew System::IO::StreamReader(nombreArchivo);
+				String^ linea;
+
+				while ((linea = lector->ReadLine()) != nullptr) {
+					if (String::IsNullOrWhiteSpace(linea)) continue;
+
+					// Estructura: Cédula[0]; Nombre[1]; Especialidad[2]; Médico[3]; Fecha[4]; Hora[5]; Estado[6]
+					array<String^>^ partes = linea->Split(';');
+
+					if (partes->Length >= 7) {
+						String^ cedulaCita = partes[0]->Trim();
+						String^ especialidad = partes[2]->Trim();
+						String^ fecha = partes[4]->Trim();
+						String^ estadoCita = partes[6]->Trim();
+
+						// SIMULACIÓN: Cada cita "Atendida" genera automáticamente una tasa fija de copago hospitalario
+						if (cedulaCita == cedulaLogueada && estadoCita->ToUpper() == "ATENDIDO") {
+
+							String^ nroFactura = "FAC-" + contadorFactura;
+							String^ concepto = "Consulta Externa: " + especialidad;
+							String^ total = "$ 5.00"; // Tasa base de copago simbólica
+							String^ estadoPago = "PENDIENTE"; // Inicia pendiente para que el paciente pueda usar el botón
+
+							// Inyectamos la fila en las 5 columnas correspondientes de tu diseño
+							dgvFacturas->Rows->Add(nroFactura, fecha, concepto, total, estadoPago);
+							contadorFactura++; // Incrementa el número correlativo para la siguiente fila
+						}
+					}
+				}
+				lector->Close();
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show(L"Error al procesar el estado de cuenta: " + ex->Message,
+					L"Error de Archivo", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
+
+		// Si no se cargó ninguna fila, significa que no hay citas atendidas aún para esta cédula
+		if (dgvFacturas->Rows->Count == 0) {
+			MessageBox::Show(L"No registra órdenes de pago pendientes ni atenciones médicas concluidas.",
+				L"Cuenta al Día", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		}
+	}
+
+		   // 3. EVENTO DEL BOTÓN: SIMULACIÓN DE PAGO EN LÍNEA ELECTRÓNICO
+	private: System::Void btnPagar_Click(System::Object^ sender, System::EventArgs^ e) {
+		// Validamos que haya una fila seleccionada y que no esté vacía
+		if (dgvFacturas->CurrentRow == nullptr || dgvFacturas->CurrentRow->Cells[0]->Value == nullptr) {
+			MessageBox::Show(L"Por favor, seleccione la orden o factura de la lista que desea cancelar.",
+				L"Selección Requerida", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+			return;
+		}
+
+		// Obtenemos el estado actual de la celda de esa fila (Columna index 4)
+		String^ estadoActual = dgvFacturas->CurrentRow->Cells[4]->Value->ToString();
+		String^ nroFactura = dgvFacturas->CurrentRow->Cells[0]->Value->ToString();
+		String^ valorTotal = dgvFacturas->CurrentRow->Cells[3]->Value->ToString();
+
+		if (estadoActual == "PAGADO") {
+			MessageBox::Show(L"La factura seleccionada [" + nroFactura + L"] ya fue cancelada previamente.",
+				L"Comprobante ya Pagado", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		// Cambiamos visualmente el estado en la tabla de forma elástica
+		dgvFacturas->CurrentRow->Cells[4]->Value = "PAGADO";
+
+		// Mensaje institucional de éxito simulado
+		MessageBox::Show(L"--- HOSPITAL GENERAL ENRIQUE GARCÉS ---\n\n" +
+			L"¡Transacción Bancaria Exitosa!\n" +
+			L"Se ha procesado el pago de la factura: " + nroFactura + L"\n" +
+			L"Monto Debitado: " + valorTotal + L"\n\n" +
+			L"Su comprobante electrónico ha sido enviado al correo institucional.",
+			L"Pago Confirmado", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 };
 }

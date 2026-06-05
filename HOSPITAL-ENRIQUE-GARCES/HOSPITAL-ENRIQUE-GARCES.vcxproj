@@ -131,7 +131,6 @@
     <ClCompile Include="FrmBoticaInventario.cpp" />
     <ClCompile Include="FrmBoticaReporte.cpp" />
     <ClCompile Include="FrmBoticaVenta.cpp" />
-    <ClCompile Include="FrmEnfermeroAlertas.cpp" />
     <ClCompile Include="FrmEnfermeroFichas.cpp" />
     <ClCompile Include="FrmEnfermeroSignos.cpp" />
     <ClCompile Include="FrmLogin.cpp" />
@@ -155,6 +154,7 @@
     <ClCompile Include="MedicoController.cpp" />
     <ClCompile Include="PacienteController.cpp" />
     <ClCompile Include="Receta.cpp" />
+    <ClCompile Include="Triaje.cpp" />
     <ClCompile Include="Usuario.cpp" />
     <ClCompile Include="Validador.cpp" />
   </ItemGroup>
@@ -178,9 +178,6 @@
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FrmBoticaVenta.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
-    <ClInclude Include="FrmEnfermeroAlertas.h">
       <FileType>CppForm</FileType>
     </ClInclude>
     <ClInclude Include="FrmEnfermeroFichas.h">
@@ -225,9 +222,6 @@
     <ClInclude Include="FrmPacienteHistoria.h">
       <FileType>CppForm</FileType>
     </ClInclude>
-    <ClInclude Include="FrmPacienteInfoHospital.h">
-      <FileType>CppForm</FileType>
-    </ClInclude>
     <ClInclude Include="FrmPresentacion.h">
       <FileType>CppForm</FileType>
     </ClInclude>
@@ -237,6 +231,7 @@
     <ClInclude Include="MedicoController.h" />
     <ClInclude Include="PacienteController.h" />
     <ClInclude Include="Receta.h" />
+    <ClInclude Include="Triaje.h" />
     <ClInclude Include="Usuario.h" />
     <ClInclude Include="Validador.h" />
   </ItemGroup>
@@ -258,9 +253,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmBoticaVenta.resx">
       <DependentUpon>FrmBoticaVenta.h</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmEnfermeroAlertas.resx">
-      <DependentUpon>FrmEnfermeroAlertas.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmEnfermeroFichas.resx">
       <DependentUpon>FrmEnfermeroFichas.h</DependentUpon>
@@ -303,9 +295,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPacienteHistoria.resx">
       <DependentUpon>FrmPacienteHistoria.h</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmPacienteInfoHospital.resx">
-      <DependentUpon>FrmPacienteInfoHospital.h</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPresentacion.resx">
       <DependentUpon>FrmPresentacion.h</DependentUpon>
