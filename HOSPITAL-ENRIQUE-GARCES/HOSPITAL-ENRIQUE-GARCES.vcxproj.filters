@@ -150,6 +150,9 @@
     <ClCompile Include="Triaje.cpp">
       <Filter>Archivos de origen\Models</Filter>
     </ClCompile>
+    <ClCompile Include="FrmUsuarios.cpp">
+      <Filter>Archivos de origen\Views\VentanasItems</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Usuario.h">
@@ -250,6 +253,9 @@
     </ClInclude>
     <ClInclude Include="Triaje.h">
       <Filter>Archivos de encabezado\Models</Filter>
+    </ClInclude>
+    <ClInclude Include="FrmUsuarios.h">
+      <Filter>Archivos de encabezado\Views\VentanasItems</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

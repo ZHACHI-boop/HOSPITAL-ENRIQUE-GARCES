@@ -147,6 +147,7 @@
     <ClCompile Include="FrmPacienteHistoria.cpp" />
     <ClCompile Include="FrmPacienteInfoHospital.cpp" />
     <ClCompile Include="FrmPresentacion.cpp" />
+    <ClCompile Include="FrmUsuarios.cpp" />
     <ClCompile Include="HistorialClinico.cpp" />
     <ClCompile Include="LoginController.cpp" />
     <ClCompile Include="main.cpp" />
@@ -225,6 +226,9 @@
     <ClInclude Include="FrmPresentacion.h">
       <FileType>CppForm</FileType>
     </ClInclude>
+    <ClInclude Include="FrmUsuarios.h">
+      <FileType>CppForm</FileType>
+    </ClInclude>
     <ClInclude Include="HistorialClinico.h" />
     <ClInclude Include="LoginController.h" />
     <ClInclude Include="Medicina.h" />
@@ -298,6 +302,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="FrmPresentacion.resx">
       <DependentUpon>FrmPresentacion.h</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmUsuarios.resx">
+      <DependentUpon>FrmUsuarios.h</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
